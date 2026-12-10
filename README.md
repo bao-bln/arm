@@ -29,3 +29,6 @@ No copyright required, you can use and develop more features such as motion reco
 This repo is licensed under MIT Licensed. 
 See the LICENSE file for details.
 
+# Note
+
+The servotest.ino file is used to test for one servo. In the arm, each servo has it own speed and range of angle, so make sure your are testing the right servo, check main.ino for details.
