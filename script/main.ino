@@ -45,11 +45,6 @@ void setup() {
   pwm.setPWMFreq(50);
   delay(10);
 
-  //writeServo(B_CHANNEL, 90); delay(1000);
-  //writeServo(S_CHANNEL, 90); delay(1000);
-  //writeServo(E_CHANNEL, 90); delay(1000);
-  //writeServo(G_CHANNEL, 90);
-
   lastTime = millis();
 
   Serial.println("Start");
@@ -64,11 +59,18 @@ float joystickSpeed(int value) {
   return constrain(speed, -1, 1);
 }
 
-float updateDegree(float angle, int input, float dt) {
+float update02(float angle, int input, float dt) {
   float speed = joystickSpeed(input) * maxSpeed;
   angle += speed * dt;
 
   return constrain(angle, 10, 170);
+}
+
+float update13(float angle, int input, float dt) {
+  float speed = joystickSpeed(input) * (maxSpeed / 2);
+  angle += speed * dt;
+
+  return constrain(angle, 10, 80);
 }
 
 void loop() {
@@ -97,10 +99,10 @@ void loop() {
     int rx = analogRead(RIGHT_X_PIN);
     int ry = analogRead(RIGHT_Y_PIN);
 
-    bDegree = updateDegree(bDegree, lx, dt);
-    sDegree = updateDegree(sDegree, ly, dt);
-    eDegree = updateDegree(eDegree, rx, dt);
-    gDegree = updateDegree(gDegree, ry, dt);
+    bDegree = update02(bDegree, lx, dt);
+    sDegree = update13(sDegree, ly, dt);
+    eDegree = update02(eDegree, rx, dt);
+    gDegree = update13(gDegree, ry, dt);
 
     //Serial.print(lx); Serial.print(", "); Serial.print(ly); 
     //Serial.print("||");
